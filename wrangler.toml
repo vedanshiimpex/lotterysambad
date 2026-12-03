@@ -1,0 +1,35 @@
+# Cloudflare configuration for Lottery Sambad (Next.js via the OpenNext Cloudflare adapter)
+# Pages project: "lotterysambad24" -> free URL https://lotterysambad24.pages.dev
+# (www.lotterysambad.pages.dev is NOT possible — Cloudflare only gives
+#  <project-name>.pages.dev for free; www. comes later with a bought domain.)
+#
+# Build:  npm run pages:build     (next build + opennextjs-cloudflare build -> .open-next/)
+# Assemble Pages output: npm run pages:assemble  (.open-next/ -> .pages/ with _worker.js)
+# Deploy to Pages: npm run pages:deploy
+# Local preview of the Worker bundle: npx opennextjs-cloudflare preview
+# Local preview of the Pages bundle:  npm run pages:dev   (wrangler pages dev .pages)
+#
+# NOTE: @cloudflare/next-on-pages was tried first (per the original plan) but is
+# deprecated and cannot bundle this Next.js 14.2 app (its esbuild step fails on
+# the bare `async_hooks` require in Next 14.2's edge runtime, and its latest
+# release drops Next 14.2 support entirely). The OpenNext Cloudflare adapter is
+# the package's own recommended successor and is what builds this project.
+# Its output is deployed to Pages via the _worker.js advanced mode
+# (see scripts/pages-assemble.mjs). Hosting stays Cloudflare free tier.
+name = "lotterysambad24"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat", "global_fetch_strictly_public"]
+# Worker entrypoint produced by `npm run pages:build` (used by
+# `opennextjs-cloudflare preview` / direct Worker deploys).
+main = ".open-next/worker.js"
+
+# Static assets produced by the build; the worker serves them via env.ASSETS.
+[assets]
+directory = ".open-next/assets"
+binding = "ASSETS"
+
+[vars]
+# Free Cloudflare Pages subdomain for this project (no www — Cloudflare only
+# gives <project-name>.pages.dev for free; www.lotterysambad.pages.dev is not
+# possible. www. comes later with a bought custom domain, see docs/DEPLOYMENT.md).
+NEXT_PUBLIC_SITE_URL = "https://lotterysambad24.pages.dev"
