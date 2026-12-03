@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --navy: #0b1f4a;
+  --brand-green: #16a34a;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-white text-slate-800 antialiased;
+}
+
+a {
+  @apply text-navy underline-offset-2;
+}
+
+.prose-lottery p {
+  @apply mb-4 leading-relaxed text-slate-700;
+}
+
+.prose-lottery h2 {
+  @apply mt-8 mb-3 text-2xl font-bold text-navy;
+}
+
+.prose-lottery h3 {
+  @apply mt-6 mb-2 text-xl font-semibold text-navy;
+}
+
+.prose-lottery ul {
+  @apply mb-4 list-disc pl-6 text-slate-700;
+}
+
+.prose-lottery ol {
+  @apply mb-4 list-decimal pl-6 text-slate-700;
+}
+
+.prose-lottery li {
+  @apply mb-1.5;
+}
+
+@media print {
+  header,
+  footer,
+  nav,
+  button,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  main {
+    padding: 0 !important;
+  }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+  }
+
+  th,
+  td {
+    border: 1px solid #999;
+    padding: 6px 8px;
+    text-align: left;
+  }
+}
