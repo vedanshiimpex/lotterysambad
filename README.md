@@ -10,14 +10,17 @@ affiliated with any government lottery department.
 > **Hosting:** Cloudflare Pages free tier (OpenNext adapter, `_worker.js` mode) · **Data/Auth:**
 > Supabase free tier · **Cost: $0** (a custom domain later is the only
 > possible cost) · **Cloudflare account: mamaearth2026@gmail.com** (account id
-> `82446bce6634f581f9f1866de0717caa`) · **Pages project: `lotterysambad`** ·
-> **Live URL: https://lotterysambad-9be.pages.dev** (Pages project
-> `lotterysambad`, created 4 Dec 2026, project id
-> `c6d022ab-46f0-42c8-bc40-5e904c9c8305`) — do not deploy under any
-> other account. Why `-9be`? The plain `lotterysambad.pages.dev`
+> `82446bce6634f581f9f1866de0717caa`) · **Pages project: `lotterysambad24`** ·
+> **Live URL: https://lotterysambad24.pages.dev** (Pages project
+> `lotterysambad24`, created 4 Dec 2026, project id
+> `d607d397-2965-44b8-a342-5111ae31d46d`) — do not deploy under any
+> other account. Why not plain `lotterysambad.pages.dev`? That
 > subdomain is already taken by another site (Sambadresult.com, a
 > different lottery-results site — verified live 4 Dec 2026), so
-> Cloudflare assigned `lotterysambad-9be.pages.dev` to this project.
+> the user chose project name `lotterysambad24`, giving
+> `https://lotterysambad24.pages.dev`. An earlier `lotterysambad`
+> project (Cloudflare auto-suffixed it to
+> `lotterysambad-9be.pages.dev`) was deleted, never deployed.
 > A bought custom domain later can replace it. Muse's Cloudflare
 > connection was reconnected to mamaearth2026@gmail.com on 4 Dec 2026
 > and the old Worker was deleted, so deployment is now unblocked.
@@ -90,8 +93,8 @@ supported path.
 ## Environment variables
 
 See `.env.example` and `docs/ENV.md`. The site URL is fully env-driven:
-`NEXT_PUBLIC_SITE_URL` (default `https://lotterysambad-9be.pages.dev`, the free
-Cloudflare Pages subdomain for project `lotterysambad` under the
+`NEXT_PUBLIC_SITE_URL` (default `https://lotterysambad24.pages.dev`, the free
+Cloudflare Pages subdomain for project `lotterysambad24` under the
 mamaearth2026@gmail.com account) is the single source for canonicals,
 sitemap, OG URLs and robots. Switching to a custom domain later = change
 that one variable + add the domain in Cloudflare. Note:
